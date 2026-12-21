@@ -1,8 +1,8 @@
 #!/bin/sh
 # Copy this fork's custom recipes (recipes/<id>/) into Tauridium's macOS
 # custom recipe directory. Recipe folders must be real directories, not
-# symlinks, so they are copied. Apply by hibernating and reopening the
-# service, or by restarting Tauridium.
+# symlinks, so they are copied. Apply by right-clicking the service and
+# choosing Reload, or by restarting Tauridium.
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -15,4 +15,4 @@ for dir in "$ROOT"/recipes/*/; do
   rsync -a --delete "$dir" "$DEST/$id/"
   echo "installed recipe: $id"
 done
-echo "Hibernate and reopen the service (or restart Tauridium) to apply."
+echo "Right-click the service and choose Reload (or restart Tauridium) to apply."

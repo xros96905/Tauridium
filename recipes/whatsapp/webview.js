@@ -97,7 +97,7 @@ module.exports = Ferdium => {
 //
 // Blur selectors sit inside :where() so they have zero specificity; every
 // reveal rule (which carries an id or more) therefore always wins over them.
-// Edit, run tools/install-recipes.sh, then Hibernate and reopen the service.
+// Edit, run tools/install-recipes.sh, then right-click the service and choose Reload.
 // ---------------------------------------------------------------------------
 function installPrivacyBlur() {
   if (window.__tauridiumPrivacy) return;
