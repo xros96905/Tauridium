@@ -56,6 +56,9 @@
     "targets": "all",
     "createUpdaterArtifacts": true,
     "category": "SocialNetworking",
+    "macOS": {
+      "signingIdentity": "Tauridium Local Signing"
+    },
     "linux": {
       "appimage": {
         "bundleMediaFramework": true

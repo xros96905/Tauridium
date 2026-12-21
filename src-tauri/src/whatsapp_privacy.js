@@ -23,12 +23,17 @@
     // Open chat header
     "html.tp-on #main header img, html.tp-on #main header span[dir] {" + B + "}",
     "html.tp-on #main header:hover img, html.tp-on #main header:hover span[dir] {" + R + "}",
-    // Message bubbles and media
-    "html.tp-on #main .message-in, html.tp-on #main .message-out," +
+    // Message rows, bubbles and media. WhatsApp renames classes often, so match
+    // the conversation's list rows, message ids and copyable text as fallbacks.
+    "html.tp-on #main [role='application'] [role='row']," +
+      "html.tp-on #main [data-id]," +
+      "html.tp-on #main .message-in, html.tp-on #main .message-out," +
+      "html.tp-on #main .copyable-text, html.tp-on #main [data-pre-plain-text]," +
       "html.tp-on #main img, html.tp-on #main video {" + B + "}",
-    "html.tp-on #main .message-in:hover, html.tp-on #main .message-out:hover," +
-      "html.tp-on #main .message-in:hover img, html.tp-on #main .message-out:hover img," +
-      "html.tp-on #main .message-in:hover video, html.tp-on #main .message-out:hover video," +
+    "html.tp-on #main [role='row']:hover, html.tp-on #main [role='row']:hover *," +
+      "html.tp-on #main [data-id]:hover, html.tp-on #main [data-id]:hover *," +
+      "html.tp-on #main .message-in:hover, html.tp-on #main .message-in:hover *," +
+      "html.tp-on #main .message-out:hover, html.tp-on #main .message-out:hover *," +
       "html.tp-on #main header:hover img {" + R + "}",
     // Compose box: blurred unless focused or hovered
     "html.tp-on footer [contenteditable='true'] {" + B + "}",
