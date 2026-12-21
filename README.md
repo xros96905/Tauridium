@@ -12,7 +12,7 @@
 >
 > **Recipe tweaks (no rebuild):** `recipes/<service>/webview.js` overrides the stock recipe.
 > - `recipes/whatsapp`: privacy blur. The chat list is always blurred, and the conversation is blurred until **Ctrl+Option+B**. Hover to reveal.
-> - `recipes/hangoutschat`: keeps the macOS title bar dark for Google Chat.
+> - `recipes/hangoutschat`: keeps the macOS title bar dark for Google Chat, and sends web links to your default browser (also turn on the service's **Settings → Open links externally**).
 >
 > Apply edits with `tools/install-recipes.sh`, then right-click the service and choose **Reload**.
 >

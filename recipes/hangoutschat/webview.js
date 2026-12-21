@@ -47,19 +47,51 @@ module.exports = Ferdium => {
 
   Ferdium.injectCSS(_path.default.join(__dirname, 'service.css'));
 
-  document.addEventListener('click', e => {
-    // @ts-expect-error
-    const { tagName, target, href } = e.target;
-
-    if (tagName === 'A' && target === '_blank') {
+  // Link handling (Tauridium personal build). Send every ordinary web link
+  // through a plain window.open, which Tauridium opens in the default browser
+  // when the service's "Open links externally" setting is on. Google's
+  // redirect wrapper (google.com/url?q=...) is unwrapped first. Links that
+  // stay inside Google Chat (other chats, spaces) are left alone.
+  document.addEventListener(
+    'click',
+    e => {
+      if (e.defaultPrevented || e.button !== 0) return;
+      const anchor = e.target instanceof Element && e.target.closest('a[href]');
+      if (!anchor) return;
+      const url = externalUrl(anchor.href);
+      if (!url) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      window.open(href);
-    }
-  });
+      window.open(url);
+    },
+    true,
+  );
 
   syncThemeColor();
 };
+
+// Returns the destination for an external http(s) link, or null for links
+// that should stay inside Google Chat.
+function externalUrl(href) {
+  let url;
+  try {
+    url = new URL(href, location.href);
+  } catch {
+    return null;
+  }
+  if (!/^https?:$/.test(url.protocol)) return null;
+  const isGoogleRedirect =
+    /(^|\.)google\.[a-z.]+$/.test(url.hostname) && url.pathname === '/url';
+  if (isGoogleRedirect) {
+    const target = url.searchParams.get('q') || url.searchParams.get('url');
+    if (target && /^https?:\/\//i.test(target)) return target;
+  }
+  const internal = ['chat.google.com', 'mail.google.com'];
+  if (internal.includes(url.hostname) && url.hostname === location.hostname) {
+    return null;
+  }
+  return url.href;
+}
 
 // ---------------------------------------------------------------------------
 // Title bar colour fix (Tauridium personal build). On recent macOS the window
