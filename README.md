@@ -1,3 +1,23 @@
+> **Personal macOS fork (branch `macos-personal`).** Apple Silicon only, not for upstream.
+>
+> **Build:** install Rust (`rustup`), Node and the Tauri CLI (`cargo install tauri-cli --version '^2' --locked`), then:
+>
+> ```sh
+> npm ci
+> cargo tauri build --bundles app   # the updater-signing error at the end is expected
+> ditto "src-tauri/target/release/bundle/macos/Tauridium.app" /Applications/Tauridium.app
+> ```
+>
+> **Signing:** builds are signed with the local self-signed identity `Tauridium Local Signing` (set in `src-tauri/tauri.conf.json`), so the keychain "Always Allow" survives rebuilds. On a new Mac, create that code-signing certificate first, or remove `bundle.macOS.signingIdentity`.
+>
+> **Recipe tweaks (no rebuild):** `recipes/<service>/webview.js` overrides the stock recipe.
+> - `recipes/whatsapp`: privacy blur. The chat list is always blurred, and the conversation is blurred until **Ctrl+Option+B**. Hover to reveal.
+> - `recipes/hangoutschat`: keeps the macOS title bar dark for Google Chat.
+>
+> Apply edits with `tools/install-recipes.sh`, then right-click the service and choose **Reload**.
+>
+> **Fork changes:** `libc` dependency for macOS, app name `Tauridium` (bundle id unchanged, so data and logins carry over), local signing, and the recipes above.
+
 <p align="center">
   <img src="src-tauri/icons/icon.png" width="128" alt="Tauridium icon" />
 </p>
