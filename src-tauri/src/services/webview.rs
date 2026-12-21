@@ -529,10 +529,6 @@ pub(super) async fn create_service_webview(
     {
         builder = builder.initialization_script(proton_compat::TAURI_MARKER_WORKAROUND_JS);
     }
-    // Privacy blur for WhatsApp Web (hover to reveal, Ctrl+Option+B toggles).
-    if host_matches(&host, "web.whatsapp.com") {
-        builder = builder.initialization_script(include_str!("../whatsapp_privacy.js"));
-    }
     if let Some(ua) = ua.as_deref() {
         builder = builder.user_agent(ua);
     }
