@@ -121,6 +121,7 @@ windows-sys = { version = ">=0.59, <=0.61", features = [
 
 [target.'cfg(target_os = "macos")'.dependencies]
 apple-native-keyring-store = { version = "=1.0.3", features = ["keychain"] }
+libc = "=0.2.191"
 
 [[bin]]
 name = "tauridium"
